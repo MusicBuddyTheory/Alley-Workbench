@@ -1,0 +1,20 @@
+:root{--ink:#1b1d22;--paper:#f2eadc;--night:#1d2438;--amber:#d99a3d;--sage:#7d9b84}
+*{box-sizing:border-box;margin:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{width:100vw;height:100dvh;overflow:hidden;touch-action:none;overscroll-behavior:none;background:var(--night);color:var(--ink);font:13px/1.35 "Bradley Hand","Segoe Print","Comic Neue",cursive}
+main{height:100%;display:grid;gap:6px;grid:"top top top" auto "left bench tools" 1fr/minmax(140px,19%) 1fr minmax(92px,13%);padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+header{grid-area:top;display:flex;gap:8px;align-items:center;color:var(--paper)}header b{font-size:17px}#stats{margin-right:auto}
+button{font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:9px 14px 8px 12px/12px 8px 14px 9px;padding:5px 9px;box-shadow:2px 3px 0 #0007;cursor:pointer}
+button:focus-visible{outline:3px solid var(--amber)}button:disabled{opacity:.55}
+#left{grid-area:left;min-height:0;display:flex;flex-direction:column;gap:6px;overflow-y:auto;touch-action:pan-y;color:var(--paper)}
+#ticket{color:var(--ink);background:repeating-linear-gradient(var(--paper) 0 17px,#c9bfae 17px 18px);border:2px solid var(--ink);border-radius:3px 8px 4px 6px;padding:8px;transform:rotate(-.6deg)}
+#ticket h2{font-size:15px}#ticket ul{list-style:none;padding:0;margin-top:5px}
+#window{width:100%;flex:none;border:3px solid var(--ink);border-radius:5px 9px}
+#bench{grid-area:bench;position:relative;min-width:0;min-height:0}#mat{position:absolute;inset:0;width:100%;height:100%;border:3px solid var(--ink);border-radius:12px 8px 14px 9px}
+#tools{grid-area:tools;display:flex;flex-direction:column;gap:6px;min-height:0}#tools button{flex:1;min-height:0}
+#tools button.on{background:var(--amber);transform:translateX(-4px) rotate(-1.5deg)}
+#toast{position:absolute;left:8px;right:8px;bottom:8px;text-align:center;background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:5px;pointer-events:none}#toast:empty{display:none}
+#shop{position:fixed;z-index:3;top:max(44px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));max-height:75dvh;overflow:auto;touch-action:pan-y;width:270px;background:var(--sage);border:3px solid var(--ink);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
+#ios{position:fixed;z-index:4;left:15%;right:15%;bottom:max(8px,env(safe-area-inset-bottom));background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:8px}
+[hidden]{display:none!important}
+#rotate{display:none;position:fixed;inset:0;z-index:9;background:var(--night);color:var(--paper);place-items:center;text-align:center;padding:30px;font-size:22px}
+@media(orientation:portrait) and (max-width:900px){#rotate{display:grid}}
