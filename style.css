@@ -1,20 +1,29 @@
-:root{--ink:#1b1d22;--paper:#f2eadc;--night:#1d2438;--amber:#d99a3d;--sage:#7d9b84}
+:root{--ink:#1b1d22;--paper:#f2eadc;--wall:#232a3b;--wood:#4a3a2e;--ochre:#d99a3d}
 *{box-sizing:border-box;margin:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-html,body{width:100vw;height:100dvh;overflow:hidden;touch-action:none;overscroll-behavior:none;background:var(--night);color:var(--ink);font:13px/1.35 "Bradley Hand","Segoe Print","Comic Neue",cursive}
-main{height:100%;display:grid;gap:6px;grid:"top top top" auto "left bench tools" 1fr/minmax(140px,19%) 1fr minmax(92px,13%);padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
-header{grid-area:top;display:flex;gap:8px;align-items:center;color:var(--paper)}header b{font-size:17px}#stats{margin-right:auto}
-button{font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:9px 14px 8px 12px/12px 8px 14px 9px;padding:5px 9px;box-shadow:2px 3px 0 #0007;cursor:pointer}
-button:focus-visible{outline:3px solid var(--amber)}button:disabled{opacity:.55}
-#left{grid-area:left;min-height:0;display:flex;flex-direction:column;gap:6px;overflow-y:auto;touch-action:pan-y;color:var(--paper)}
-#ticket{color:var(--ink);background:repeating-linear-gradient(var(--paper) 0 17px,#c9bfae 17px 18px);border:2px solid var(--ink);border-radius:3px 8px 4px 6px;padding:8px;transform:rotate(-.6deg)}
-#ticket h2{font-size:15px}#ticket ul{list-style:none;padding:0;margin-top:5px}
-#window{width:100%;flex:none;border:3px solid var(--ink);border-radius:5px 9px}
-#bench{grid-area:bench;position:relative;min-width:0;min-height:0}#mat{position:absolute;inset:0;width:100%;height:100%;border:3px solid var(--ink);border-radius:12px 8px 14px 9px}
-#tools{grid-area:tools;display:flex;flex-direction:column;gap:6px;min-height:0}#tools button{flex:1;min-height:0}
-#tools button.on{background:var(--amber);transform:translateX(-4px) rotate(-1.5deg)}
-#toast{position:absolute;left:8px;right:8px;bottom:8px;text-align:center;background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:5px;pointer-events:none}#toast:empty{display:none}
-#shop{position:fixed;z-index:3;top:max(44px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));max-height:75dvh;overflow:auto;touch-action:pan-y;width:270px;background:var(--sage);border:3px solid var(--ink);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
-#ios{position:fixed;z-index:4;left:15%;right:15%;bottom:max(8px,env(safe-area-inset-bottom));background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:8px}
+html,body{width:100vw;height:100dvh;overflow:hidden;touch-action:none;overscroll-behavior:none;background:var(--wall);color:var(--paper);font:14px/1.35 "Alegreya Sans",sans-serif}
+main{height:100%;display:grid;grid:"top top top" auto "left bench tools" 1fr/minmax(150px,21%) 1fr 76px;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{grid-area:top;display:flex;gap:16px;align-items:center;padding:4px 12px;border-bottom:2px solid var(--ink)}
+header b{font:600 22px Caveat,cursive}#stats{margin-right:auto;opacity:.75}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:6px 2px}
+button:focus-visible{outline:2px solid var(--ochre)}button:disabled{opacity:.45}
+#left{grid-area:left;min-height:0;overflow-y:auto;touch-action:pan-y;padding:10px;display:flex;flex-direction:column;gap:10px}
+#ticket{position:relative;color:var(--ink);background:var(--paper);padding:16px 12px 12px;box-shadow:0 3px 0 #0005}
+#ticket::before{content:"";position:absolute;top:-5px;left:35%;width:30%;height:13px;background:#d8c48fcc;transform:rotate(-2deg)}
+#ticket h2{font-size:16px;line-height:1.15;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:6px}
+#ticket i{display:block;font:600 17px/1.1 Caveat,cursive;font-style:normal;margin:6px 0}
+#ticket ul{list-style:none;padding:0}#ticket li{border-bottom:1px solid #1b1d2226;padding:3px 0}#ticket li.ok{text-decoration:line-through;opacity:.5}
+#next{margin-top:8px;width:100%;border:2px solid var(--ink);font-weight:700}
+#window{width:100%;flex:none;border:5px solid var(--wood)}#beat{font:600 16px/1.15 Caveat,cursive;opacity:.85}
+#bench{grid-area:bench;position:relative;min-width:0;min-height:0}#mat{position:absolute;inset:0;width:100%;height:100%}
+#tools{grid-area:tools;display:flex;flex-direction:column;min-height:0;background:var(--wood);border-left:2px solid var(--ink)}
+#tools button{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:1.1;border-bottom:1px solid #0005}
+#tools svg{width:28px;height:28px;min-height:0;flex-shrink:1;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#tools button.on{background:var(--paper);color:var(--ink)}
+#toast{position:absolute;left:50%;transform:translateX(-50%);top:8px;width:max-content;max-width:90%;background:var(--ink);padding:5px 12px;pointer-events:none}#toast:empty{display:none}
+#shop{position:fixed;z-index:3;top:40px;right:80px;width:270px;max-height:75dvh;overflow:auto;touch-action:pan-y;background:var(--paper);color:var(--ink);padding:6px 12px;box-shadow:0 6px 20px #0008}
+#shop button{display:block;width:100%;text-align:left;border-bottom:1px solid #1b1d2233}
+#ios,.err{position:fixed;z-index:10;left:15%;right:15%;bottom:8px;background:var(--paper);color:var(--ink);padding:8px}
 [hidden]{display:none!important}
-#rotate{display:none;position:fixed;inset:0;z-index:9;background:var(--night);color:var(--paper);place-items:center;text-align:center;padding:30px;font-size:22px}
+#rotate{display:none;position:fixed;inset:0;z-index:9;background:var(--wall);place-items:center;text-align:center;padding:30px;font:600 28px Caveat,cursive}
 @media(orientation:portrait) and (max-width:900px){#rotate{display:grid}}
+#window{order:-1;height:80px;object-fit:cover}#ticket li{padding:1px 0}#ticket i{font-size:15px}

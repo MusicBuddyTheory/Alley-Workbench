@@ -1,19 +1,20 @@
 const $=s=>document.querySelector(s),S=Store.load(),mat=$('#mat'),X=mat.getContext('2d'),W=$('#window').getContext('2d');
 const TOOLS=['Screwdriver','Swab / Brush','Soldering Iron','Parts Tray','Power Test'],ptr=new Map();
+const ICONS=['M5 27l12-12M15 13l8-9 5 5-9 8z','M5 28l13-13M15 11l6 6 7-7-6-6zM20 9l4 4','M4 29l5-6M8 21l4 4 12-12-4-4zM22 11l6-7','M4 13l3 15h18l3-15zM3 13h26M12 13v15M20 13v15','M16 3v12M9 8a11 11 0 1 0 14 0'];
 let tool=0,view={z:1,x:0,y:0},fit={},drag=null,pinch=null,specks=[],tick=0,lastTap=0,toastT;
 if(!S.job)S.job=newJob(S.done);Sound.muted=S.mute;
 const job=()=>JOBS.find(j=>j.id===S.job.id),save=()=>Store.save(S);
 function phase(){const d=S.job;if(d.on)return'done';if(d.screws.some(v=>v<1))return'open';if(d.g.some(a=>a.some(q=>q[2]>0))||d.s.some(v=>v<1)||d.p.includes(false))return'fix';return d.seat.some(v=>v<1)?'close':'test'}
 const HINT={open:'Hold the Screwdriver on each corner screw.',fix:'Clean the grime, solder dull joints, drag in new parts.',close:'Cover’s back on. Seat the four screws.',test:'Pick Power Test, then tap the device.'};
 function toast(t,ms=3500){clearTimeout(toastT);$('#toast').textContent=t;if(ms)toastT=setTimeout(()=>$('#toast').textContent='',ms)}
-function ui(){const j=job(),d=S.job,ph=phase(),li=(t,ok)=>`<li>${ok?'☑':'☐'} ${t}</li>`;
+function ui(){const j=job(),d=S.job,ph=phase(),li=(t,ok)=>`<li class="${ok?'ok':''}">${t}</li>`;
  $('#ticket').innerHTML=`<h2>${j.name}</h2><p>${j.who}</p><p><i>${d.on?j.thanks:j.note}</i></p><ul>${li('Open the case',d.screws.every(v=>v>=1))}${j.gl.map((n,i)=>li(n,d.g[i].every(q=>q[2]<=0))).join('')}${d.s.map((v,i)=>li('Cracked joint '+(i+1),v>=1)).join('')}${d.p.map((v,i)=>li('New '+j.p[i][2],v)).join('')}${li('Close up and test',d.on)}</ul>${d.on?'<button id="next">Take next ticket</button>':''}`;
  if(d.on)$('#next').onclick=()=>{S.job=newJob(S.done);view={z:1,x:0,y:0};save();ui();toast(HINT.open)};
  $('#stats').textContent=`$${S.cash}, ${S.done} fixed`;$('#mute').textContent=S.mute?'Sound off':'Sound on';
  $('#beat').textContent=BEATS[Math.min(S.done,BEATS.length-1)];
  [...$('#tools').children].forEach((b,i)=>{b.classList.toggle('on',i===tool);b.setAttribute('aria-pressed',i===tool)});
  $('#shop').innerHTML=UPGRADES.map(([k,n,c,t])=>`<button data-k="${k}" ${S.up[k]||S.cash<c?'disabled':''}><b>${n}</b> ${S.up[k]?'(yours)':'$'+c}<br>${t}</button>`).join('');Sound.mood(S.dim,S.up.radio)}
-TOOLS.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{tool=i;ui();toast(HINT[phase()]||job().thanks)};$('#tools').append(b)});
+TOOLS.forEach((n,i)=>{const b=document.createElement('button');b.innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${ICONS[i]}"/></svg><span>${n}</span>`;b.onclick=()=>{tool=i;ui();toast(HINT[phase()]||job().thanks)};$('#tools').append(b)});
 $('#shop').onclick=e=>{const b=e.target.closest('button');if(!b)return;const u=UPGRADES.find(u=>u[0]===b.dataset.k);if(S.cash>=u[2]&&!S.up[u[0]]){S.cash-=u[2];S.up[u[0]]=true;Sound.chime();save();ui()}};
 $('#shopBtn').onclick=()=>$('#shop').hidden=!$('#shop').hidden;
 $('#mute').onclick=()=>{S.mute=!S.mute;Sound.mute(S.mute);save();ui()};

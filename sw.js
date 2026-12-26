@@ -1,4 +1,4 @@
-const C='alley-v1',F=['./','index.html','style.css','manifest.json','icon-180.png','icon-512.png',...['storage','audio','jobs','renderer','app'].map(n=>`js/${n}.js`)];
+const C='alley-v2',F=['./','index.html','style.css','manifest.json','icon-180.png','icon-512.png',...['storage','audio','jobs','renderer','app'].map(n=>`${n}.js`)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('alley-')&&n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 // network first, so new deploys show up; cache when offline
